@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 type ConnectionResult =
@@ -7,6 +8,8 @@ type ConnectionResult =
 
 // Mengecek koneksi ke Supabase di sisi server (membutuhkan Suspense karena cacheComponents aktif)
 async function checkSupabaseConnection(): Promise<ConnectionResult> {
+  await connection();
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
