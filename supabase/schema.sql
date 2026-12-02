@@ -236,11 +236,12 @@ create policy "Admin dapat memperbarui status izin"
 
 -- -----------------------------------------------------------------------------
 -- 10. HAK AKSES TABEL & FUNGSI UNTUK ROLE SUPABASE
--- Diperlukan agar user yang sudah login (authenticated) bisa mengakses tabel sesuai RLS
+-- Diperlukan agar role authenticated (sesuai RLS) dan service_role dapat mengakses tabel
 -- -----------------------------------------------------------------------------
-grant usage on schema public to anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
 grant select, insert, update, delete on public.profiles to authenticated;
 grant select, insert, update on public.attendances to authenticated;
 grant select, insert, update on public.leave_requests to authenticated;
-grant execute on function public.is_admin() to authenticated;
-grant execute on function public.get_my_role() to authenticated;
+grant all on public.profiles, public.attendances, public.leave_requests to service_role;
+grant execute on function public.is_admin() to authenticated, service_role;
+grant execute on function public.get_my_role() to authenticated, service_role;
