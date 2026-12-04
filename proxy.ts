@@ -43,11 +43,6 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Halaman sementara tes koneksi tetap dibiarkan dapat diakses
-  if (pathname.startsWith("/tes-koneksi")) {
-    return supabaseResponse;
-  }
-
   // Helper redirect yang tetap membawa cookie sesi terbaru (jika ada refresh token)
   const redirectWithCookies = (targetPath: string) => {
     const url = request.nextUrl.clone();
