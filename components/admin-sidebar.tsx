@@ -13,7 +13,13 @@ const MENU_ADMIN = [
   { href: "/admin/laporan", label: "Laporan" },
 ];
 
-export function AdminSidebar({ nama }: { nama: string }) {
+export function AdminSidebar({
+  nama,
+  pendingIzinCount = 0,
+}: {
+  nama: string;
+  pendingIzinCount?: number;
+}) {
   const pathname = usePathname();
   const [sidebarTerbuka, setSidebarTerbuka] = useState(false);
 
@@ -41,13 +47,18 @@ export function AdminSidebar({ nama }: { nama: string }) {
               key={item.href}
               href={item.href}
               onClick={() => setSidebarTerbuka(false)}
-              className={`block rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                 isAktif(item.href)
                   ? "bg-blue-50 text-blue-700"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {item.href === "/admin/izin" && pendingIzinCount > 0 ? (
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                  {pendingIzinCount}
+                </span>
+              ) : null}
             </Link>
           ))}
         </nav>

@@ -1,10 +1,18 @@
 import { Suspense, type ReactNode } from "react";
 import { requireRole } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
 import { AdminSidebar } from "@/components/admin-sidebar";
 
 async function SidebarDenganProfil() {
   const profile = await requireRole("admin");
-  return <AdminSidebar nama={profile.nama} />;
+  const supabase = await createClient();
+
+  const { count } = await supabase
+    .from("leave_requests")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "pending");
+
+  return <AdminSidebar nama={profile.nama} pendingIzinCount={count ?? 0} />;
 }
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
